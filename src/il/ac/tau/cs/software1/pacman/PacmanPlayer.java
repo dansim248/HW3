@@ -1,9 +1,9 @@
 package il.ac.tau.cs.software1.pacman;
 
+import il.ac.tau.cs.software1.components.ImageComponent;
 import il.ac.tau.cs.software1.core.*;
 import il.ac.tau.cs.software1.inventory.Inventory;
 import il.ac.tau.cs.software1.inventory.InventoryComponent;
-import il.ac.tau.cs.software1.components.ImageComponent;
 import il.ac.tau.cs.software1.math.Vector2;
 
 public class PacmanPlayer extends PacmanGameObject {
@@ -45,6 +45,7 @@ public class PacmanPlayer extends PacmanGameObject {
 		else if (other instanceof PacmanBonus) {
 			PacmanBonus bonus = (PacmanBonus) other;
 			InventoryComponent inventoryComponent = getComponent(InventoryComponent.class);
+			Inventory inventory = inventoryComponent.getInventory();
 
 			// Collect the bonus only if we can still carry it
 			if (inventory.getTotalWeight() + bonus.getWeight() <= inventoryComponent.getMaxWeight()) {
