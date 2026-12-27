@@ -37,7 +37,7 @@ public class Polynomial {
 			}
 		}
 
-		return 0.0; // the zero polynomial 
+		return 0; // the zero polynomial 
 	}
 
 	/*
